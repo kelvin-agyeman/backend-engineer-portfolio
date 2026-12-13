@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Google Sans Flex", sans-serif;
+  --font-sans: "Google Sans Flex", sans-serif;
+  --font-mono: "Google Sans Flex", sans-serif;
+
+  --color-bg-pure: #000000;
+  --color-surface-primary: #171717;
+  --color-surface-secondary: #202020;
+  --color-surface-elevated: #303030;
+  --color-text-primary: #f5f5f5;
+  --color-text-secondary: #a3a3a3;
+  --color-text-muted: #737373;
+  --color-highlight: #d4d4d4;
+}
+
+@layer base {
+  html {
+    background-color: #000000;
+    color: #f5f5f5;
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #000000;
+    color: #f5f5f5;
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: clip;
+  }
+
+  h1,
+  h2,
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 2px solid #d4d4d4;
+    outline-offset: 3px;
+  }
+}
+
+/* Subtle monochromatic surface treatments matching the reference template */
+.service-card-surface {
+  background: linear-gradient(135deg, #242424 0%, #171717 55%, #111111 100%);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 240ms ease,
+    background 240ms ease;
+}
+
+.service-card-surface:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.18);
+  background: linear-gradient(135deg, #2a2a2a 0%, #1b1b1b 55%, #141414 100%);
+}
+
+.project-card-surface {
+  background: linear-gradient(180deg, #171717 0%, #0e0e0e 100%);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition:
+    transform 260ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 260ms ease;
+}
+
+.project-card-surface:hover {
+  transform: translateY(-3px);
+  border-color: rgba(255, 255, 255, 0.22);
+}
+
+/* Restrained entrance & scroll reveal animations */
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes heroPortraitFade {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-hero-copy {
+  animation: heroFadeUp 650ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.animate-hero-portrait {
+  animation: heroPortraitFade 800ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both;
+}
+
+.reveal-section {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.reveal-section.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .animate-hero-copy,
+  .animate-hero-portrait,
+  .reveal-section {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .service-card-surface,
+  .project-card-surface {
+    transition: border-color 150ms ease !important;
+  }
+
+  .service-card-surface:hover,
+  .project-card-surface:hover {
+    transform: none !important;
+  }
+}
